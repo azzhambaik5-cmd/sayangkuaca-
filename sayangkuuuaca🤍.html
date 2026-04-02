@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Aca Sayangku Cintakuuuuuu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #050002;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            color: white;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Latar Belakang Galaksi Cinta */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, #3d0016 0%, #000 100%);
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 450px;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 40px;
+            border-radius: 40px;
+            border: 1.5px solid rgba(255, 77, 109, 0.4);
+            text-align: center;
+            box-shadow: 0 0 70px rgba(255, 77, 109, 0.25);
+            display: none;
+            transform-style: preserve-3d;
+            animation: cardEntrance 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        .card.active { display: block; }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(100px) scale(0.8) rotateX(-20deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff4d6d;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.8);
+            line-height: 1.2;
+        }
+
+        .typing-box {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            min-height: 160px;
+            margin-bottom: 30px;
+            color: #fff0f3;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .btn-action {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f, #c9184a);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.5s;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        .btn-action:hover {
+            background-position: right center;
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.7);
+        }
+
+        /* Floating Hearts & Sparks */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            animation: rise 4s ease-in forwards;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        .music-player {
+            position: fixed;
+            top: 25px; right: 25px;
+            background: rgba(255, 77, 109, 0.2);
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 2px solid #ff4d6d;
+            z-index: 2000;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="music-player" onclick="togglePlay()">🎵</div>
+
+    <audio id="romanticSong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="card active" id="p1">
+            <h1>Halo Aca Sayangku Cintakuuuuuu.. ❤️</h1>
+            <div class="typing-box" id="t1"></div>
+            <button class="btn-action" onclick="showPage(2)">Buka Hatiku ✨</button>
+        </div>
+
+        <div class="card" id="p2">
+            <h1>Selamat Ulang Tahun Ke-14 🎂</h1>
+            <div class="typing-box" id="t2"></div>
+            <button class="btn-action" onclick="showPage(3)">Janji Selamanya ❤️</button>
+        </div>
+
+        <div class="card" id="p3">
+            <h1>I Love You Forever ✨</h1>
+            <div class="typing-box" id="t3"></div>
+            <button class="btn-action" onclick="location.reload()">Ulangi Momen Indah ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const texts = [
+            "Tarik napas dulu ya sayang... Di detik ini, aku ingin kamu tahu bahwa kamu adalah anugerah terindah yang pernah Tuhan kirimkan ke hidupku. Aca sayangku cintakuuuuuu, pesan ini ditulis dengan seluruh rasa sayangku hanya untukmu...",
+            "Happy 14th Birthday, Sayang! 🎂 Di usiamu yang ke-14 ini, doa terbaikku selalu menyertaimu. Semoga kamu selalu sebahagia hari ini, tetap menjadi Aca yang ceria, dan selalu dalam lindungan-Nya. Terima kasih sudah mengizinkanku ada di hidupmu.",
+            "Mari menua bersamaku. Aku ingin terus di sampingmu, melihatmu tertawa, tumbuh dewasa, sampai nanti kita menua bersama. Tidak ada kata yang cukup untuk menjelaskan betapa aku mencintaimu. I love you so much, Aca sayangku cintakuuuuuu! ❤️"
+        ];
+
+        function typeEffect(id, text, i = 0) {
+            if (i < text.length) {
+                document.getElementById(id).innerHTML += text.charAt(i);
+                setTimeout(() => typeEffect(id, text, i + 1), 40);
+            }
+        }
+
+        window.onload = () => {
+            typeEffect("t1", texts[0]);
+            startParticles();
+        };
+
+        function showPage(n) {
+            // Putar Musik
+            document.getElementById('romanticSong').play();
+            
+            // Efek Ledakan Cinta
+            loveBurst();
+
+            // Ganti Halaman
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            document.getElementById('p' + n).classList.add('active');
+            
+            // Mulai Mengetik
+            document.getElementById('t' + n).innerHTML = "";
+            setTimeout(() => typeEffect("t" + n, texts[n-1]), 600);
+        }
+
+        function startParticles() {
+            setInterval(() => {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                s.innerHTML = ["❤️","💖","✨","🌸","💎"][Math.floor(Math.random()*5)];
+                s.style.left = Math.random() * 100 + "vw";
+                s.style.fontSize = (Math.random() * 20 + 15) + "px";
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 4000);
+            }, 250);
+        }
+
+        function loveBurst() {
+            for(let i=0; i<30; i++) {
+                const p = document.createElement('div');
+                p.innerHTML = ["❤️","💖","💗","💘"][Math.floor(Math.random()*4)];
+                p.className = 'sparkle';
+                p.style.left = "50vw";
+                p.style.top = "50vh";
+                const vx = (Math.random() - 0.5) * 1000;
+                const vy = (Math.random() - 0.5) * 1000;
+                p.animate([
+                    { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+                    { transform: `translate(${vx}px, ${vy}px) scale(0) rotate(720deg)`, opacity: 0 }
+                ], { duration: 2000, easing: 'ease-out' });
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 2000);
+            }
+        }
+
+        function togglePlay() {
+            const a = document.getElementById('romanticSong');
+            if(a.paused) a.play(); else a.pause();
+        }
+
+        // Background Nebula Effect
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let stars = [];
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                size: Math.random()*1.5,
+                speed: Math.random()*0.5 + 0.2
+            });
+        }
+
+        function animateBg() {
+            ctx.clearRect(0,0,canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.y -= s.speed;
+                if(s.y < 0) s.y = canvas.height;
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+    </script>
+</body>
+</html>
